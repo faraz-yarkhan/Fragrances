@@ -77,6 +77,18 @@ NOTES={
  'fw':"<b>Same family:</b> French Avenue is a Fragrance World label and has its own row. Few Fragrance World scents are labelled women's or unisex, so the women's tab is short.",
 }
 CSS='''
+.filters{margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ftitle{font-weight:700;font-size:15px}
+.fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.flabel{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);min-width:58px}
+.fchip{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:34px}
+.fchip:hover{border-color:var(--accent)}
+.fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.fchip:focus-visible,.fclear:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fclear{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.fcount{margin:8px 0 2px;font-weight:600;font-size:14px}
+.fnote{margin:6px 0 0;font-size:12px;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
 .tags span{font-size:12px;line-height:1.2;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
 .tags .tg-a{font-weight:600}
@@ -123,16 +135,16 @@ body{padding-bottom:64px}
 .lklinks a:hover{border-color:var(--accent);color:var(--accent)}
 '''
 RENDER=r'''function render(){
-  const q=query.trim().toLowerCase();let shown=0;
+  const q=query.trim().toLowerCase();let shown=0;const filt=FT.size+FS.size+FD.size>0;let nmatch=0;
   el.innerHTML=B.map(b=>{
     const all=houseRows(b);
-    const rows=all.map((x,i)=>({x,i})).filter(({x})=>!q||(b.name+" "+x.n+" "+(x.du||"")+" "+(x.t?x.t.a+" "+x.t.s+" "+x.t.d:"")+" "+(x.f?x.f.notes.join(" ")+" "+(x.f.insp||"")+" "+x.f.s:"")).toLowerCase().includes(q));
-    if(!rows.length&&(q||!b.note))return"";shown++;
-    const open=!!q||openSet.has(b.id);const tab=G==="men"?"men's":"women's";
+    const rows=all.map((x,i)=>({x,i})).filter(({x})=>!q||(b.name+" "+x.n+" "+(x.du||"")+" "+(x.t?x.t.a+" "+x.t.s+" "+x.t.d:"")+" "+(x.f?x.f.notes.join(" ")+" "+(x.f.insp||"")+" "+x.f.s:"")).toLowerCase().includes(q)).filter(({x})=>passF(x));nmatch+=rows.length;
+    if(!rows.length&&(q||filt||!b.note))return"";shown++;
+    const open=!!q||filt||openSet.has(b.id);const tab=G==="men"?"men's":"women's";
     return `<section class="brand${open?" open":""}" id="${b.id}">
     <button class="brand-head" aria-expanded="${open}" aria-controls="p-${b.id}" data-id="${b.id}">
       <span class="bname">${esc(b.name)}<span class="tag">${esc(b.tag)}</span></span>
-      <span class="bmeta">${all.length?`No. 1 ${tab}: <b>${esc(all[0].n)}</b> · ${all.length} ranked${q?` · ${rows.length} match`:""}`:`No ${tab} scents with reliable data`}</span>
+      <span class="bmeta">${all.length?`No. 1 ${tab}: <b>${esc(all[0].n)}</b> · ${all.length} ranked${q||filt?` · ${rows.length} match`:""}`:`No ${tab} scents with reliable data`}</span>
       <span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
     <div class="panel" id="p-${b.id}" ${open?"":"hidden"}>
@@ -142,9 +154,32 @@ RENDER=r'''function render(){
       <button class="totop" type="button">↑ Back to top</button>
     </div></section>`}).join("");
   document.getElementById("empty").hidden=shown>0;
+  const fc=document.getElementById("fcount");if(fc){fc.hidden=!filt;fc.textContent=filt?`${nmatch} scent${nmatch===1?"":"s"} in ${shown} house${shown===1?"":"s"} match`:"";}
+  const fx=document.getElementById("fclear");if(fx)fx.hidden=!filt;
   updateLookup(q,shown);
 }'''
 JS=r'''
+const FAM={"Citrus":["citrus"],"Fresh":["fresh","green","ozonic","aldehydic","soapy","metallic"],"Aquatic":["aquatic","marine","salty"],"Aromatic":["aromatic","lavender","herbal","anise","fougere","fougère"],"Fruity":["fruity","tropical","cherry","coconut"],"Floral":["floral","white floral","rose","iris","tuberose","yellow floral","violet"],"Spicy":["spicy","fresh spicy","warm spicy","soft spicy","cinnamon"],"Sweet & gourmand":["sweet","vanilla","gourmand","caramel","almond","honey","cacao","coffee","nutty","lactonic","creamy","chocolate"],"Woody":["woody","patchouli","earthy","mossy","chypre"],"Amber":["amber","oriental","balsamic","resinous"],"Oud":["oud"],"Leather & smoky":["leather","leathery","smoky","tobacco","animalic","whiskey","rum","incense"],"Musky & powdery":["musky","musk","powdery"]};
+const A2F={};for(const k in FAM)for(const a of FAM[k])A2F[a]=k;
+const FT=new Set(),FS=new Set(),FD=new Set();
+function passF(x){
+  if(!(FT.size||FS.size||FD.size))return true;
+  if(!x.t)return false;
+  if(FT.size){const fam=new Set(x.t.a.split(" · ").map(a=>A2F[a.toLowerCase()]).filter(Boolean));if(![...FT].some(f=>fam.has(f)))return false}
+  if(FS.size){if(x.t.s!=="All year"&&![...FS].some(v=>x.t.s.includes(v)))return false}
+  if(FD.size){if(x.t.d!=="Day or evening"&&!FD.has(x.t.d))return false}
+  return true;
+}
+(function(){const box=document.getElementById("filters");if(!box||box.dataset.ready)return;box.dataset.ready="1";
+  const grp=(label,key,vals)=>`<div class="fgroup" role="group" aria-label="${label}"><span class="flabel">${label}</span>${vals.map(v=>`<button type="button" class="fchip" data-k="${key}" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join("")}</div>`;
+  box.innerHTML=`<div class="fhead"><span class="ftitle">Filter by scent</span><button type="button" id="fclear" class="fclear" hidden>Clear filters</button></div>`+
+    grp("Type","t",Object.keys(FAM))+grp("Season","s",["Spring","Summer","Autumn","Winter"])+grp("Time","d",["Day","Evening"])+
+    `<p class="fcount" id="fcount" role="status" aria-live="polite" hidden></p><p class="fnote">Pick any mix. Scents must match at least one choice in each row you use. "All year" scents count for every season and "Day or evening" for both times. Scents with no type data are hidden while a filter is on.</p>`;
+  const S={t:FT,s:FS,d:FD};
+  box.addEventListener("click",e=>{const c=e.target.closest(".fchip");
+    if(c){const set=S[c.dataset.k],v=c.dataset.v;set.has(v)?set.delete(v):set.add(v);c.setAttribute("aria-pressed",set.has(v));render();return}
+    if(e.target.closest("#fclear")){FT.clear();FS.clear();FD.clear();box.querySelectorAll(".fchip").forEach(b=>b.setAttribute("aria-pressed","false"));render()}});
+})();
 const RPHOTO=k=>!k?null:((typeof DS!=="undefined"?(DS.designer.PH[k]||DS.arabian.PH[k]):PH[k])||RPH[k]||null);
 const GL={m:"men",f:"women",u:"unisex","?":"gender not confirmed"};
 const nrm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -277,6 +312,7 @@ def patch(f,coll):
     s=rep(s,'@media (max-width:480px)',CSS.strip()+'\n@media (max-width:480px)')
     s=re.sub(r'placeholder="Search a fragrance, note or inspiration[^"]*"','placeholder="Search any fragrance, brand or note"',s)
     s=rep(s,'</label>\n  <nav class="index"','</label>'+LOOKUP_HTML+'\n  <nav class="index"')
+    s=rep(s,'<nav class="index" id="index" aria-label="Jump to a house"></nav>','<nav class="index" id="index" aria-label="Jump to a house"></nav>\n  <section class="filters" id="filters" aria-label="Filter by scent type, season and time of day"></section>')
     i=s.find('function render(){');j=s.find('\n}\n',i)+2
     s=s[:i]+RENDER+s[j:]
     s=re.sub(r'<div class="eyebrow">Top 10 per tab · ',r'<div class="eyebrow">Every rated scent, ranked · ',s);s=re.sub(r'· \d+ houses ·',f'· {NH} houses ·',s,count=1)

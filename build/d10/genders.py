@@ -36,6 +36,7 @@ G['amouage']=dict(d='u', M=["Reflection Man","Jubilation XXV Man","Interlude Man
 G['moltonbrown']=dict(d='u', F=["Jasmine & Sun Rose Eau de Toilette"])
 G['calvinklein']=dict(d='u', M=["CK One Shock for Him","Obsession for Men Eau de Toilette","Eternity for Men Eau de Toilette","Escape for Men Eau de Toilette","Eternity for Men Eau de Parfum","Euphoria Men Intense Eau de Toilette","Defy Eau de Toilette","Defy Parfum"], F=["Eternity Eau de Parfum","Euphoria Eau de Parfum","Obsession Eau de Parfum","Beauty Eau de Parfum","Escape Eau de Parfum","Eternity for Women Aromatic Essence","Eternity for Women Eau Fresh"])
 G['lancome']=dict(d='f', M=["Hypnôse Homme Eau de Toilette"], U=["Ôud Bouquet","Jasmins Marzipane","Iris Dragées","Figues & Agrumes","Lavandes Trianon","Oranges Bigarades","Tubéreuses Castane"])
+G['parfumsdemarly']=dict(d='m', F=["Delina","Delina Exclusif","Delina La Rosée","Valaya","Valaya Exclusif","Oriana","Meliora","Cassili","Athalia","Athénaïs","Palatine","Darcy","Safanad"], U=["Carlisle","Oajan","Akaster","Nisean","Habdan","Valero","Eragon","Carios"], Q=["Shagya"])
 def gender(brand,name):
     g=G[brand]
     for k,c in (('F','f'),('U','u'),('M','m'),('Q','?')):

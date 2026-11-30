@@ -1,0 +1,41 @@
+## parfumsdemarly
+Layton | 2016 | 8.6 | 9561 | 9c/9cbd68-layton-parfums-de-marly
+Herod | 2012 | 8.5 | 5745 | 68/68fe96-herod-parfums-de-marly
+Althaïr | 2023 | 8.4 | 5651 | 3c/3cf8c5-althair-parfums-de-marly
+Oajan | 2013 | 8.6 | 3775 | e7/e7b793-oajan-parfums-de-marly
+Pegasus | 2011 | 7.9 | 3276 | fe/fe90b4-pegasus-parfums-de-marly
+Percival | 2018 | 7.9 | 2968 | 0f/0fb4f5-percival-parfums-de-marly
+Carlisle | 2015 | 8.3 | 2910 | f4/f43512-carlisle-parfums-de-marly
+Sedley | 2019 | 8.1 | 2825 | fb/fbeeae-sedley-parfums-de-marly
+Layton Exclusif | 2017 | 8.3 | 2820 | 40/403749-layton-exclusif-parfums-de-marly
+Delina | 2017 | 8.0 | 2666 | 15/15d893-delina-eau-de-parfum-parfums-de-marly
+Greenley | 2020 | 7.8 | 2229 | 47/479f49-greenley-parfums-de-marly
+Haltane | 2021 | 8.2 | 2103 | 7a/7a9e23-haltane-parfums-de-marly
+Delina Exclusif | 2017 | 8.2 | 1849 | 25/259ce9-delina-exclusif-parfums-de-marly
+Perseus | 2024 | 7.6 | 1726 | 60/60350c-perseus-parfums-de-marly
+Kalan | 2019 | 7.4 | 1624 | 9c/9c72ac-kalan-parfums-de-marly
+Valaya | 2023 | 7.3 | 1267 | 89/898051-valaya-eau-de-parfum-parfums-de-marly
+Godolphin | 2011 | 7.8 | 1062 | b6/b6dc36-godolphin-parfums-de-marly
+Delina La Rosée | 2021 | 8.1 | 1051 | 36/36f41f-delina-la-rosee-parfums-de-marly
+Oriana | 2021 | 7.6 | 986 | e5/e56209-oriana-parfums-de-marly
+Galloway | 2013 | 7.4 | 907 | ba/ba3e20-galloway-parfums-de-marly
+Pegasus Exclusif | 2020 | 7.9 | 906 | b1/b1778c-pegasus-exclusif-parfums-de-marly
+Meliora | 2012 | 7.8 | 871 | 78/78f614-meliora-parfums-de-marly
+Castley | 2025 | 7.5 | 766 | e2/e2ac6e_castley-parfums-de-marly
+Cassili | 2019 | 7.6 | 744 | e5/e53d86-cassili-parfums-de-marly
+Habdan | 2013 | 8.1 | 675 | 40/400616-habdan-parfums-de-marly
+Safanad | 2012 | 7.9 | 669 | f8/f8340c-safanad-parfums-de-marly
+Valaya Exclusif | 2025 | 8.0 | 578 | 58/586199-valaya-exclusif-parfums-de-marly
+Athalia | 2016 | 7.7 | 542 | 6d/6de8d5-athalia-parfums-de-marly
+Darley | 2012 | 7.8 | 396 | 0c/0cc635-darley-parfums-de-marly
+Althaïr Exclusif | 2026 | 8.6 | 392 | a5/a5c811_althair-exclusif-parfums-de-marly
+Palatine | 2024 | 6.8 | 353 | 7c/7c4716-palatine-parfums-de-marly
+Athénaïs | 2026 | 7.2 | 250 | c8/c8ec97_athenais-parfums-de-marly
+Nisean | 2016 | 7.8 | 244 | 3c/3c1a9f-nisean-parfums-de-marly
+Byerley | 2013 | 7.1 | 213 | 83/83fb2e-byerley-parfums-de-marly
+Valero | 2025 | 5.9 | 200 | 77/77c4de_valero-parfums-de-marly
+Eragon | 2025 | 6.9 | 199 | 7b/7bc530_eragon-parfums-de-marly
+Darcy | 2014 | 6.6 | 181 | 3e/3ef2b5-darcy-parfums-de-marly
+Carios | 2025 | 6.0 | 169 | 5f/5fc3d0_carios-parfums-de-marly
+Akaster | 2015 | 7.5 | 156 | 70/707f72-akaster-parfums-de-marly
+Shagya | - | 7.2 | 148 | 21/21c5b2-shagya-parfums-de-marly

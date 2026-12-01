@@ -6,15 +6,20 @@ import unicodedata
 nz=lambda t:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',t).encode('ascii','ignore').decode().lower())
 ALIAS={'PdM':'Parfums de Marly','PDM':'Parfums de Marly','YSL':'Yves Saint Laurent','Armani':'Giorgio Armani','JPG':'Jean Paul Gaultier','Jo Malone':'Jo Malone London','Tiffany':'Tiffany & Co.','Hugo Boss':'Hugo Boss','Boss':'Hugo Boss','Paco Rabanne':'Rabanne'}
 DBR=sorted({x['b'] for x in R if x['k']=='d'}|set(ALIAS),key=len,reverse=True)
-DIDX={(x['b'],nz(x['n'])):x for x in R if x['k']=='d'}
+DIDX={}
+for x in R:
+    if x['k']=='d': DIDX.setdefault((x['b'],nz(x['n'])),[]).append(x)
+CCW={'eaudeparfum':'EDP','edp':'EDP','eaudetoilette':'EDT','edt':'EDT','parfum':'Parfum','extrait':'Extrait'}
 def orig_img(o):
     for br in DBR:
         if o.startswith(br+' '):
-            b2=ALIAS.get(br,br);rest=o[len(br)+1:]
-            rest=re.sub(r'\s*\(.*?\)$','',rest)
+            b2=ALIAS.get(br,br);rest=re.sub(r'\s*\(.*?\)$','',o[len(br)+1:])
+            m=re.search(r' (Eau de Parfum|EDP|Eau de Toilette|EDT)$',rest);want=CCW.get(nz(m.group(1))) if m else None
             for cand in (rest,re.sub(r' (Eau de Parfum|EDP|Eau de Toilette|EDT)$','',rest)):
-                x=DIDX.get((b2,nz(cand)))
-                if x and x.get('img'): return x['img']
+                L=[x for x in DIDX.get((b2,nz(cand)),[]) if x.get('img')]
+                if not L: continue
+                if want and any(x.get('cc')==want for x in L): L=[x for x in L if x.get('cc')==want]
+                return max(L,key=lambda x:x['c'])['img']
     return None
 TSV={}
 for l in open(S+'dupes.tsv',encoding='utf-8'):
@@ -40,6 +45,7 @@ def tagify(a,v):
     else: tod=eD
     return dict(a=lab,s=seas,d=tod,es=0 if any(v[:4]) else 1,ed=0 if any(v[4:]) else 1)
 TAGS={}
+REV={}
 try:
     for l in open(S+'tags.tsv',encoding='utf-8'):
         if l.startswith('#') or l.startswith('house\t') or not l.strip(): continue
@@ -96,6 +102,14 @@ CSS='''
 .tags .tg-d::before{content:'◷ ';opacity:.6}
 .tags span.est{border-style:dashed;color:var(--muted)}
 .tags span.est::after{content:' (est.)';opacity:.8}
+.dupes{font-size:13.5px;color:var(--muted);margin:4px 0 6px}
+.dupes .dl{font-weight:600;color:var(--ink)}
+.dupes ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
+.dupes li{display:flex;align-items:center;gap:8px}
+.dupes img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;flex:none}
+.dupes b{color:var(--ink)}
+.dupes a{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+.dupes a:hover{text-decoration:underline}
 .dupe{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
 .dupe img{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;flex:none}
 .dupe b{color:var(--ink)}
@@ -138,7 +152,7 @@ RENDER=r'''function render(){
   const q=query.trim().toLowerCase();let shown=0;const filt=FT.size+FS.size+FD.size>0;let nmatch=0;
   el.innerHTML=B.map(b=>{
     const all=houseRows(b);
-    const rows=all.map((x,i)=>({x,i})).filter(({x})=>!q||(b.name+" "+x.n+" "+(x.du||"")+" "+(x.t?x.t.a+" "+x.t.s+" "+x.t.d:"")+" "+(x.f?x.f.notes.join(" ")+" "+(x.f.insp||"")+" "+x.f.s:"")).toLowerCase().includes(q)).filter(({x})=>passF(x));nmatch+=rows.length;
+    const rows=all.map((x,i)=>({x,i})).filter(({x})=>!q||(b.name+" "+x.n+" "+(x.du||"")+" "+(x.dp?x.dp.map(d=>d.n+" "+d.b).join(" "):"")+" "+(x.t?x.t.a+" "+x.t.s+" "+x.t.d:"")+" "+(x.f?x.f.notes.join(" ")+" "+(x.f.insp||"")+" "+x.f.s:"")).toLowerCase().includes(q)).filter(({x})=>passF(x));nmatch+=rows.length;
     if(!rows.length&&(q||filt||!b.note))return"";shown++;
     const open=!!q||filt||openSet.has(b.id);const tab=G==="men"?"men's":"women's";
     return `<section class="brand${open?" open":""}" id="${b.id}">
@@ -210,6 +224,7 @@ function rowHTML(b,x,i){
   ${x.t?`<div class="tags"><span class="tg-a">${esc(x.t.a)}</span><span class="tg-s${x.t.es?" est":""}"${x.t.es?' title="Estimated from the scent type: no community season votes found"':""}>${esc(x.t.s)}</span><span class="tg-d${x.t.ed?" est":""}"${x.t.ed?' title="Estimated from the scent type: no community day/night votes found"':""}>${esc(x.t.d)}</span></div>`:""}
   <div class="rrow"><span class="data">Parfumo ${x.r} (${x.c.toLocaleString()})</span><a class="buy" href="${buyUrl(b,{n:x.n,c:x.cc})}" target="_blank" rel="noopener" aria-label="Buy ${esc(x.n)} on Google Shopping (opens in a new tab)">Buy on Google <span aria-hidden="true">↗</span></a></div>
   ${x.du?`<div class="dupe">${x.dui&&RPHOTO(x.dui)?`<img src="${RPHOTO(x.dui)}" alt="${esc(x.du)} bottle" width="36" height="36" loading="lazy">`:""}<span>${x.du[0]==="≈"?"Often compared to":"Dupe of"}: <b>${esc(x.du.replace(/^≈ /,""))}</b> <a href="${gq(x.du.replace(/^≈ /,"").split(" / ")[0]+" perfume")}" target="_blank" rel="noopener" aria-label="Search ${esc(x.du)} on Google (opens in a new tab)">See original ↗</a></span></div>`:(f&&f.insp?`<div class="insp">Inspired by: <b>${esc(f.insp)}</b></div>`:"")}
+  ${x.dp?`<div class="dupes"><span class="dl">Top dupes:</span><ul>${x.dp.map(d=>`<li>${d.img&&RPHOTO(d.img)?`<img src="${RPHOTO(d.img)}" alt="${esc(d.n)} bottle" width="32" height="32" loading="lazy">`:""}<span><b>${esc(d.n)}</b> · ${esc(d.b)} · ${d.r.toFixed(1)} (${d.c.toLocaleString("en-AU")}) <a href="${gq(d.b.replace(/ \(.*\)$/,"")+" "+d.n+" perfume")}" target="_blank" rel="noopener" aria-label="Search ${esc(d.n)} by ${esc(d.b)} on Google (opens in a new tab)">See dupe ↗</a></span></li>`).join("")}</ul></div>`:""}
   ${f&&f.notes.length?`<div class="notes">${f.notes.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`:""}
   ${f&&f.s?`<p class="says">${esc(f.s)}</p>`:""}
   ${f&&f.w&&f.w.length?`<div class="when">${f.w.map(w=>`<span>${OCC[w]}</span>`).join("")}</div>`:""}
@@ -301,6 +316,22 @@ def patch(f,coll):
         if k:
             x['dui']=k
             if k not in PH and k in RPHall: rph[k]=RPHall[k]
+    for x in rr:
+        if x.get('dui'):
+            REV.setdefault(x['dui'],[]).append(dict(n=x['n'],b=x['b'],r=x['r'],c=x['c'],s=x['s'],img=x.get('img'),cc=x.get('cc','')))
+    if coll=='d':
+        for x in rr:
+            L=[d for d in REV.get(x.get('img'),[]) if not (d['b']==x['b'] and d['n']==x['n'])]
+            seen2=set();L2=[]
+            for d in sorted(L,key=lambda d:(-d['s'],-d['c'])):
+                k2=(d['b'],nz(d['n']))
+                if k2 in seen2: continue
+                seen2.add(k2);L2.append(d)
+            if L2:
+                x['dp']=[dict(n=d['n'],b=d['b'],r=d['r'],c=d['c'],img=d['img']) for d in L2[:3]]
+                for d in x['dp']:
+                    if d['img'] and d['img'] not in PH and d['img'] in RPHall: rph[d['img']]=RPHall[d['img']]
+        print('originals with dupes',sum('dp' in x for x in rr))
     nt=0
     for x in rr:
         t=TAGS.get((x['b'],nz(x['n'])))
@@ -320,7 +351,7 @@ def patch(f,coll):
           "Ratings are Parfumo community scores out of 10, with the number of ratings in brackets. Scores from only a few ratings are pulled towards the average, so a 9.0 from 10 people doesn't outrank an 8.5 from 400. "
           "Men's tabs show men's and unisex scents, and women's tabs show women's and unisex, so the two overlap. "
           "Lists cover each house's 20 to 40 most popular scents on Parfumo. If a fragrance isn't here, type it in the search box and press Look up. "
-          "For Arabian houses and Zara, 'Dupe of' names the scent reviewers and sellers say it copies, with a photo when that original is on these pages. 'Often compared to' means a looser likeness. These are community comparisons, not official claims.")
+          "For Arabian houses and Zara, 'Dupe of' names the scent reviewers and sellers say it copies, with a photo when that original is on these pages. 'Often compared to' means a looser likeness. These are community comparisons, not official claims. Designer scents that are copied list their top 3 dupes, ranked by the same adjusted score.")
     s=re.sub(r'<p class="lede">.*?</p>','<p class="lede">'+lede+'</p>',s,count=1,flags=re.S)
     upd=open(S+'UPDATED').read().strip()
     s=s.replace('<p class="lede">'+lede+'</p>','<p class="lede">'+lede+'</p>\n    <p class="updated">Ratings last updated: <b>'+upd+'</b> · source: Parfumo</p>',1)
@@ -330,4 +361,4 @@ def patch(f,coll):
     s=s[:k]+JS.strip()+'\n'+s[k:]
     s=s.replace('Nothing matches that search. Try one note, such as "vanilla", or clear the box.','Nothing in these lists matches that search. Use Look up above, or clear the box.')
     open(S+f,'w').write(s); print(f,len(rr),len(rph),len(s)//1024,'KB')
-patch('fragrance-shortlist.html','d'); patch('arabian-houses.html','a')
+patch('arabian-houses.html','a'); patch('fragrance-shortlist.html','d')

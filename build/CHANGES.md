@@ -1,5 +1,5 @@
 # Refresh December 2026
-1945 scents ranked (was 1945).
+1973 scents ranked (was 1973).
 
 ## New (0)
 

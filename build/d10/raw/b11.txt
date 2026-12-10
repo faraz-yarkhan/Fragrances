@@ -47,3 +47,13 @@ RoseKiss | - | 4.3 | 2 | ff/ff29ce_rosekiss-to-define
 I Prefer | 2025 | 7.5 | 1 | d8/d8a2bd_i-prefer-to-define
 Crazy for You | - | 8.0 | 1 | 6f/6f8565_crazy-for-you-to-define
 Carpe Diem | - | 8.5 | 1 | 44/445751_carpe-diem-to-define
+## chasense
+Moroccan Mint Tea | 2024 | 8.2 | 18 | 24/24efa0_moroccan-mint-tea-chasense
+Ya | 2022 | 6.5 | 17 | 4a/4a2b45_ya-chasense
+Comforting Oolong Perfume | 2019 | 5.7 | 17 | b3/b382ef-comforting-oolong-perfume-chasense
+Find Myself Dark Tea Perfume | 2019 | 6.0 | 13 | c1/c16028-find-myself-dark-tea-perfume-chasense
+Spring Tea | 2023 | 7.6 | 5 | 97/9792bd_spring-tea-chasense
+Confidence Black Tea Perfume | 2019 | 7.4 | 5 | 5c/5cb6ab-confidence-black-tea-perfume-chasense
+Biluochun | 2024 | 8.3 | 3 | 3c/3c0379_biluochun-chasense
+Zenmind Harmony | 2022 | 8.2 | 3 | 6e/6e19be_zenmind-harmony-chasense
+Nature Green Tea Perfume | 2019 | 7.0 | 3 | 98/98f5d1-nature-green-tea-perfume-chasense

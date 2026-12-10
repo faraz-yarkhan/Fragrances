@@ -40,6 +40,7 @@ G['parfumsdemarly']=dict(d='m', F=["Delina","Delina Exclusif","Delina La Rosée"
 G['tosummer']=dict(d='u')
 G['documents']=dict(d='u')
 G['todefine']=dict(d='u')
+G['chasense']=dict(d='u')
 def gender(brand,name):
     g=G[brand]
     for k,c in (('F','f'),('U','u'),('M','m'),('Q','?')):

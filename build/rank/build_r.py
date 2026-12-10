@@ -49,7 +49,7 @@ U={}
 for x in R:
     k2=(x['b'],x['p'] or x['n'])
     if k2 not in U or x['c']>U[k2]['c']: U[k2]=x
-LOW={'Documents (闻献)','To Define (寓义)','To Summer (观夏)'}  # very new houses: keep scents with 3+ ratings
+LOW={'Documents (闻献)','To Define (寓义)','To Summer (观夏)','Chasense (茶香师)'}  # very new houses: keep scents with 3+ ratings
 R=[x for x in U.values() if x['c']>=10 or (x['b'] in LOW and x['c']>=3)]
 for x in R:
     x['s']=round(adj(x['r'],x['c']),3)

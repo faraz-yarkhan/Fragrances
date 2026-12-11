@@ -10,7 +10,8 @@ def split(n):
     n=re.sub(r'\s*\((\d{4})\)\s*',' ',n).strip()
     return n,c
 adj=lambda r,c:(c*r+100*7.8)/(c+100)
-key=lambda p:'p_'+p.split('/')[1][:6]
+KEYFIX={'a5/a5cb85-osmanthus-oolong-beast':'p_a5cb85b'}  # 6-hex id clashes with Hawas Sapphire
+key=lambda p:KEYFIX.get(p) or 'p_'+p.split('/')[1][:6]
 R=[]
 # ---- designer: raw Parfumo brand lists
 dB=json.load(open(S+'d10/newB.json')); IDMAP={'tf':'tomford'}

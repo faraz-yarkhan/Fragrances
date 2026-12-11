@@ -1,16 +1,8 @@
 # Refresh December 2026
-1982 scents ranked (was 1973).
+1983 scents ranked (was 1982).
 
-## New (9)
-- Chasense (茶香师): Moroccan Mint Tea — 8.2 (18)
-- Chasense (茶香师): Ya — 6.5 (17)
-- Chasense (茶香师): Comforting Oolong Perfume — 5.7 (17)
-- Chasense (茶香师): Find Myself Dark Tea Perfume — 6.0 (13)
-- Chasense (茶香师): Spring Tea — 7.6 (5)
-- Chasense (茶香师): Confidence Black Tea Perfume — 7.4 (5)
-- Chasense (茶香师): Biluochun — 8.3 (3)
-- Chasense (茶香师): Zenmind Harmony — 8.2 (3)
-- Chasense (茶香师): Nature Green Tea Perfume — 7.0 (3)
+## New (1)
+- Beast (野兽派): Osmanthus Oolong — 6.9 (11)
 
 ## Rating moved 0.2 or more (0)
 

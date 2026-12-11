@@ -57,3 +57,14 @@ Confidence Black Tea Perfume | 2019 | 7.4 | 5 | 5c/5cb6ab-confidence-black-tea-p
 Biluochun | 2024 | 8.3 | 3 | 3c/3c0379_biluochun-chasense
 Zenmind Harmony | 2022 | 8.2 | 3 | 6e/6e19be_zenmind-harmony-chasense
 Nature Green Tea Perfume | 2019 | 7.0 | 3 | 98/98f5d1-nature-green-tea-perfume-chasense
+## beast
+Osmanthus Oolong | 2020 | 6.9 | 11 | a5/a5cb85-osmanthus-oolong-beast
+Falling in Pomelove | 2021 | 7.5 | 2 | 97/9779cb-falling-in-pomelove-beast
+Oriental Beauty | 2021 | 7.8 | 2 | 76/7641c8-oriental-beauty-beast
+Day Dreaming Eau de Parfum | 2024 | 8.3 | 2 | b2/b202a9-day-dreaming-eau-de-parfum-beast
+Misty Mousse | 2022 | 7.0 | 1 | 23/236a2a_misty-mousse-beast
+Panda Poo-Poo Wood of Life | 2022 | 5.0 | 1 | 16/16157a-panda-poo-poo-wood-of-life-beast
+Panda Poo-Poo Got Milk? | 2022 | 5.0 | 1 | 71/719a62-panda-poo-poo-got-milk-beast
+Peerless Hero | 2021 | 5.0 | 1 | 25/25c5c4-peerless-hero-beast
+Chrysanthemum | - | 8.0 | 1 | 35/350c08-chrysanthemum-beast
+Santal Trouble | 2020 | 9.0 | 1 | 05/0540d9-santal-trouble-beast

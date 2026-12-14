@@ -1,8 +1,7 @@
 # Refresh December 2026
-1983 scents ranked (was 1982).
+1983 scents ranked (was 1983).
 
-## New (1)
-- Beast (野兽派): Osmanthus Oolong — 6.9 (11)
+## New (0)
 
 ## Rating moved 0.2 or more (0)
 
